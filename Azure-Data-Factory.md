@@ -1,0 +1,1 @@
+### Pipeline: Azure Blob storage to Snowflake
