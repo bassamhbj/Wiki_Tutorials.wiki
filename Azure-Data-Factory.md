@@ -1,7 +1,7 @@
 # Pipeline: Azure Blob storage to Snowflake
 Create a pipeline in Azure Data Factory that copy JSON data from Azure Blob storage to Snowflake SQL table.
 
-This is a simple pipeline that only counts with only a few steps:
+This is a simple pipeline with only a few steps:
 1. Connect to Blob Storage
 2. Load JSON file from Blob Storage
 3. Transform JSON (semi-structured) data to structured data
@@ -76,5 +76,36 @@ For this tutorial we will import a list of users that will contain the name and 
 ```
 2. Upload the json file to blob storage. 
 
-## Create the Azure Data Factory Pipeline
+## Azure Data Factory basic knowledge
+First, lets define a few basic concepts about Azure Data Factory.
+### What is Azure Data Factory
+Azure Data Factory (ADF) is a cloud-based data integration service, that orchestrate data between data sources and cloud compute resources.
+ADF collects data from a diverse data sources and transform it (or not) before move it to data warehouse or analytics services. 
+<pre>
+- The process of collect data, transform it (apply filters, clean it...) and move it to data warehouses it is call <b>ETL</b> (Extract - Transform - Load)
+- The process of collect data, and move it to data warehouses before transform it it is call <b>ELT</b> (Extract - Load - Transform)
+</pre>
 
+### Azure Data Factory components
+- **Pipelines:** logical grouping of activities that perform one unit of work 
+- **Activities:** represent a single processing step in the pipeline.  
+  For example: Copy Activity (Activity that only copies data from a data source to another) or Get Metadata Activity (Activity that gets metadata from files)
+- **Datasets:** represents the data structured selected from a data source. Also points to a specific subset of data in the data source
+- **Linked Services:** represents the connection information to link external services (like data sources or compute resources)
+- **Data flows:** activity that represents the data transformation process. It contains a group of steps defined by the user for process the data
+- **Integration runtimes:** compute resources used for execute data flows or execute other kind of activities
+
+## Create Azure Data Factory Pipeline
+1. Register Linked services  
+   First we need to register the Azure Blob Storage and Snowflake Database as data sources
+2. Create the datasets
+   - One dataset that points to the json data in the Blob Storage
+   - Other dataset that points to the target table in the Snowflake Database
+3. Create a Data Flow
+   For copy the json data to the Snowflake DB, first we need to transform it. We do it throw a Data Flow that has 3 steps:
+   - Get the json data from the Blob dataset
+   - Transform the json data to table rows using the Flatten function
+   - Copy the transformed data to the Snowflake dataset
+4. Create a pipeline and add the Data Flow Activity
+5. Publish and execute the pipeline
+6. Monitor result
